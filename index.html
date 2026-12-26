@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0e1714">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Card table – play chips</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <span id="roomTag" class="pill" hidden></span>
+  <span class="sp"></span>
+  <button id="soundBtn" class="ghost">Sound: on</button>
+  <button id="musicBtn" class="ghost">Music: on</button>
+  <button id="bankBtn" class="ghost" hidden>Bank</button>
+  <button id="leaveBtn" class="ghost" hidden>Leave</button>
+</header>
+
+<main id="lobby">
+  <div class="panel">
+    <div class="fan" aria-hidden="true"><div class="card" style="background-position:75% 0"></div><div class="card" style="background-position:83.333% 100%"></div><div class="card" style="background-position:91.667% 33.333%"></div><div class="card" style="background-position:100% 66.667%"></div></div>
+    <label>Your name <input id="name" maxlength="16" placeholder="Player 1"></label>
+    <label>Players at the table
+      <select id="seats"><option value="2">2</option><option value="3">3</option><option value="4" selected>4</option></select>
+    </label>
+    <button id="solo" class="primary">Play against bots</button>
+    <button id="host">Create online room</button>
+    <div class="joinRow"><input id="code" maxlength="6" placeholder="Room code"><button id="join">Join</button></div>
+    <button id="installBtn" hidden>Add to Home Screen</button>
+    <p id="iosHint" hidden>To install: tap Share, then Add to Home Screen.</p>
+    <p id="lobbyMsg" role="status"></p>
+  </div>
+</main>
+
+<main id="game" hidden>
+  <div id="table">
+    <div id="felt"></div>
+    <div id="spot"></div>
+    <div id="discard" hidden></div>
+    <div id="seatsBox"></div>
+    <div id="center">
+      <div id="pot"></div>
+      <div id="pile"></div>
+      <div id="status" role="status"></div>
+      <div id="dealBox" hidden>
+        <div id="antes" role="group" aria-label="Ante"></div>
+        <button id="deal" class="primary">Deal</button>
+      </div>
+    </div>
+  </div>
+  <div id="me">
+    <div id="timer" hidden><i></i></div>
+    <div id="myInfo"></div>
+    <div id="tip" role="status" hidden></div>
+    <div id="hand"></div>
+    <div id="actions">
+      <button id="sort">Sort Hand</button>
+      <button id="clearSel">Clear Selection</button>
+      <button id="hint">Hint</button>
+      <button id="pass">Pass</button>
+      <button id="play" hidden>Play</button>
+    </div>
+  </div>
+</main>
+
+<footer>For entertainment only — imaginary chips have no real-world value.</footer>
+
+<div id="peekNote" hidden>The host is peeking at cards (debug)</div>
+<aside id="peek" hidden></aside>
+<div id="fx"></div>
+<div id="pops" aria-hidden="true"></div>
+<dialog id="summary"></dialog>
+<dialog id="bank"></dialog>
+
+<script src="config.js"></script>
+<script src="engine.js"></script>
+<script src="mqtt.min.js"></script>
+<script src="net.js"></script>
+<script src="fx.js"></script>
+<script src="chips.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
